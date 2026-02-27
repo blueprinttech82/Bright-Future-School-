@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bright Future Academy</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2;}
+header{background:#003366;color:white;padding:25px;text-align:center;}
+nav{background:#0055aa;padding:15px;text-align:center;}
+nav a{color:white;margin:15px;font-size:18px;text-decoration:none;font-weight:bold;}
+section{padding:40px;text-align:center;}
+h2{font-size:32px;color:#003366;}
+input,textarea{width:80%;padding:12px;margin:10px;font-size:16px;}
+button{padding:12px 25px;font-size:18px;background:#0055aa;color:white;border:none;cursor:pointer;}
+button:hover{background:#003366;}
+.gallery img{width:250px;height:180px;margin:10px;border-radius:10px;box-shadow:0 0 5px gray;}
+footer{background:#003366;color:white;padding:15px;text-align:center;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BRIGHT FUTURE ACADEMY</h1>
+<p>Knowledge | Discipline | Excellence</p>
+</header>
+
+<nav>
+<a href="#admission">Admission</a>
+<a href="#gallery">Gallery</a>
+<a href="login.html">Admin Login</a>
+</nav>
+
+<section id="admission">
+<h2>Admission Form</h2>
+<form onsubmit="saveAdmission(event)">
+<input type="text" id="student" placeholder="Student Full Name" required><br>
+<input type="number" id="age" placeholder="Age" required><br>
+<input type="text" id="class" placeholder="Class Applying For" required><br>
+<input type="text" id="parent" placeholder="Parent/Guardian Name" required><br>
+<input type="tel" id="phone" placeholder="Phone Number" required><br>
+<textarea id="address" placeholder="Address"></textarea><br>
+<button type="submit">Submit Application</button>
+</form>
+<p id="msg"></p>
+</section>
+
+<section id="gallery">
+<h2>School Gallery</h2>
+<div class="gallery" id="galleryDiv"></div>
+</section>
+
+<footer>
+<p>© 2026 Bright Future Academy</p>
+</footer>
+
+<script>
+// Load Gallery Images
+let images = JSON.parse(localStorage.getItem("galleryImages")) || [];
+let galleryDiv = document.getElementById("galleryDiv");
+
+function loadGallery(){
+galleryDiv.innerHTML="";
+images.forEach(img=>{
+let image=document.createElement("img");
+image.src=img;
+galleryDiv.appendChild(image);
+});
+}
+loadGallery();
+
+// Save Admission (local storage)
+function saveAdmission(e){
+e.preventDefault();
+let data={
+student:student.value,
+age:age.value,
+class:document.getElementById("class").value,
+parent:parent.value,
+phone:phone.value,
+address:address.value
+};
+
+let admissions=JSON.parse(localStorage.getItem("admissions"))||[];
+admissions.push(data);
+localStorage.setItem("admissions",JSON.stringify(admissions));
+
+document.getElementById("msg").innerHTML="Application submitted successfully!";
+e.target.reset();
+}
+</script>
+
+</body>
+</html>

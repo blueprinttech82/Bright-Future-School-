@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<style>
+body{text-align:center;font-family:Arial;background:violet;}
+header{background:#003366;color:white;padding:20px;}
+section{padding:30px;}
+input{margin:10px;}
+button{padding:10px 20px;background:#0055aa;color:white;border:none;font-size:16px;cursor:pointer;}
+button:hover{background:#003366;}
+img{width:200px;margin:10px;border-radius:10px;}
+table{margin:auto;border-collapse:collapse;width:90%;}
+th,td{border:1px solid black;padding:8px;}
+th{background:#0055aa;color:white;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ADMIN PANEL</h1>
+<button onclick="logout()">Logout</button>
+</header>
+
+<section>
+<h2>Upload Gallery Images</h2>
+<input type="file" id="fileInput" accept="image/*"><br>
+<button onclick="uploadImage()">Upload</button>
+<div id="preview"></div>
+</section>
+
+<section>
+<h2>Admission Applications</h2>
+<table>
+<tr>
+<th>Student</th><th>Age</th><th>Class</th><th>Parent</th><th>Phone</th><th>Address</th>
+</tr>
+<tbody id="admissionTable"></tbody>
+</table>
+</section>
+
+<script>
+// Gallery
+let images=JSON.parse(localStorage.getItem("galleryImages"))||[];
+let preview=document.getElementById("preview");
+
+function showImages(){
+preview.innerHTML="";
+images.forEach((img,index)=>{
+let image=document.createElement("img");
+image.src=img;
+
+let del=document.createElement("button");
+del.innerHTML="Delete";
+del.onclick=function(){
+images.splice(index,1);
+localStorage.setItem("galleryImages",JSON.stringify(images));
+showImages();
+};
+
+preview.appendChild(image);
+preview.appendChild(del);
+preview.appendChild(document.createElement("br"));
+});
+}
+showImages();
+
+function uploadImage(){
+let file=document.getElementById("fileInput").files[0];
+let reader=new FileReader();
+reader.onload=function(){
+images.push(reader.result);
+localStorage.setItem("galleryImages",JSON.stringify(images));
+showImages();
+};
+if(file) reader.readAsDataURL(file);
+}
+
+// Admissions
+let admissions=JSON.parse(localStorage.getItem("admissions"))||[];
+let table=document.getElementById("admissionTable");
+
+admissions.forEach(a=>{
+let row=document.createElement("tr");
+row.innerHTML=`<td>${a.student}</td><td>${a.age}</td><td>${a.class}</td><td>${a.parent}</td><td>${a.phone}</td><td>${a.address}</td>`;
+table.appendChild(row);
+});
+
+function logout(){
+window.location="login.html";
+}
+</script>
+
+</body>
+</html>
